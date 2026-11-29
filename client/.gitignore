@@ -6,20 +6,19 @@ node_modules/
 .env.*
 !.env.example
 
-# Build output
+# Build files
 dist/
 dev-dist/
+
+# IDE settings
+.vscode/
 
 # Logs
 *.log
 
-# Operating system files
+# System files
 .DS_Store
 Thumbs.db
-
-# IDE settings
-.vscode/
-.idea/
 
 # Testing
 coverage/
