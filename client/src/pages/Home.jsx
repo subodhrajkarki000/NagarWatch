@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 
+const CURRENT_YEAR = new Date().getFullYear();
 import {
   MapPin,
   Construction,
@@ -298,7 +299,7 @@ function Home() {
         </p>
 
         <p className="text-sm mt-3">
-          &copy; {new Date().getFullYear()} NagarWatch
+          &copy; {CURRENT_YEAR} NagarWatch
           | BCA Final Year Project
         </p>
 

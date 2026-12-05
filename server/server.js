@@ -1,10 +1,11 @@
-
+import cookieParser from "cookie-parser";
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import mongoose from "mongoose";
 
 import connectDB from "./config/db.js";
+import authRoutes from "./routes/authRoutes.js";
 
 // Load environment variables
 dotenv.config();
@@ -21,11 +22,14 @@ const allowedOrigins = [
 // Middleware
 app.use(
   cors({
-    origin: allowedOrigins
+    origin: allowedOrigins,
+    credentials: true
   })
 );
 
 app.use(express.json());
+
+app.use(cookieParser());
 
 app.use(
   express.urlencoded({
@@ -58,6 +62,8 @@ app.get("/api/health", (req, res) => {
   });
 
 });
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {
